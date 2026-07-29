@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
-import joblib
 import pandas as pd
+import joblib
 
 app = Flask(__name__)
 
@@ -10,62 +10,71 @@ model = joblib.load("models/lead_model.pkl")
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template(
+        "index.html",
+        visits="",
+        time="",
+        pages="",
+        prediction_text=None,
+        probability=None,
+        potential=None
+    )
 
 
 @app.route("/predict", methods=["POST"])
 def predict():
+    try:
+        visits = float(request.form["visits"])
+        time_spent = float(request.form["time"])
+        page_views = float(request.form["pages"])
 
-    # Get input values from HTML form
-    visits = float(request.form["visits"])
-    time_spent = float(request.form["time"])
-    page_views = float(request.form["pages"])
+        input_data = pd.DataFrame(
+            [[visits, time_spent, page_views]],
+            columns=[
+                "TotalVisits",
+                "Total Time Spent on Website",
+                "Page Views Per Visit"
+            ]
+        )
 
-    # Create input DataFrame
-    input_data = pd.DataFrame(
-        [[visits, time_spent, page_views]],
-        columns=[
-            "TotalVisits",
-            "Total Time Spent on Website",
-            "Page Views Per Visit"
-        ]
-    )
+        prediction = model.predict(input_data)
+        probability = model.predict_proba(input_data)
 
-    # Make prediction
-    prediction = model.predict(input_data)
+        probability_percent = round(probability[0][1] * 100, 2)
 
-    # Get prediction probability
-    probability = model.predict_proba(input_data)
+        if prediction[0] == 1:
+            result = "✅ Lead Will Convert"
+        else:
+            result = "❌ Lead Will Not Convert"
 
-    # Probability of class 1
-    conversion_probability = probability[0][1] * 100
+        if probability_percent >= 70:
+            potential = "🔥 High Potential Lead"
+        elif probability_percent >= 40:
+            potential = "⚡ Medium Potential Lead"
+        else:
+            potential = "🔴 Low Potential Lead"
 
-    # Round probability
-    probability_percent = round(conversion_probability, 2)
+        return render_template(
+            "index.html",
+            prediction_text=result,
+            probability=probability_percent,
+            potential=potential,
+            visits=visits,
+            time=time_spent,
+            pages=page_views
+        )
 
-    # Prediction result
-    if prediction[0] == 1:
-        result = "✅ Lead Will Convert"
-    else:
-        result = "❌ Lead Will Not Convert"
+    except Exception as e:
+        return render_template(
+            "index.html",
+            prediction_text=f"Error: {e}",
+            visits=request.form.get("visits", ""),
+            time=request.form.get("time", ""),
+            pages=request.form.get("pages", ""),
+            probability=0,
+            potential=""
+        )
 
-    # Lead potential category
-    if probability_percent >= 70:
-        potential = "🔥 High Potential Lead"
-    elif probability_percent >= 40:
-        potential = "⚡ Medium Potential Lead"
-    else:
-        potential = "🔴 Low Potential Lead"
-
-    # Send all results to HTML
-    return render_template(
-        "index.html",
-        prediction_text=result,
-        probability=probability_percent,
-        potential=potential
-    )
-
-import os
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
+    app.run(debug=True)

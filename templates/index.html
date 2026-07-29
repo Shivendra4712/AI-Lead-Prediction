@@ -1,292 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="UTF-8">
+<title>MRM AI Lead Prediction</title>
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
 
-    <title>MRM AI Lead Prediction</title>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+}
 
-    <style>
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    padding:20px;
+}
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-        }
+.container{
+    width:100%;
+    max-width:550px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            padding: 20px;
-        }
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
 
-        .container {
-            width: 100%;
-            max-width: 550px;
-            background: white;
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
-        }
+.header h1{
+    color:#222;
+    font-size:30px;
+    margin-bottom:10px;
+}
 
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+.header p{
+    color:#777;
+    font-size:15px;
+}
 
-        .header h1 {
-            color: #222;
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
+.form-group{
+    margin-bottom:20px;
+}
 
-        .header p {
-            color: #777;
-            font-size: 15px;
-        }
+label{
+    display:block;
+    font-weight:bold;
+    color:#333;
+    margin-bottom:8px;
+}
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+input[type="number"]{
+    width:100%;
+    padding:13px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 8px;
-        }
+input[type="number"]:focus{
+    border-color:#667eea;
+    box-shadow:0 0 8px rgba(102,126,234,.3);
+}
 
-        input[type="number"] {
-            width: 100%;
-            padding: 13px;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 16px;
-            outline: none;
-            transition: 0.3s;
-        }
+.predict-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
 
-        input[type="number"]:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
-        }
+.predict-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(102,126,234,.4);
+}
 
-        .predict-btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.result{
+    margin-top:30px;
+    padding:25px;
+    border-radius:15px;
+    background:#f5f7ff;
+    text-align:center;
+}
 
-        .predict-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
-        }
+.result h2{
+    color:#333;
+    margin-bottom:15px;
+}
 
-        /* Result Box */
+.probability-text{
+    font-size:18px;
+    font-weight:bold;
+    color:#555;
+    margin-bottom:10px;
+}
 
-        .result {
-            margin-top: 30px;
-            padding: 25px;
-            border-radius: 15px;
-            background: #f5f7ff;
-            text-align: center;
-        }
+.progress-container{
+    width:100%;
+    height:20px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin:10px 0 20px;
+}
 
-        .result h2 {
-            color: #333;
-            font-size: 20px;
-            margin-bottom: 15px;
-            line-height: 1.5;
-        }
+.progress-bar{
+    height:100%;
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    border-radius:20px;
+}
 
-        .probability-text {
-            font-size: 18px;
-            font-weight: bold;
-            color: #555;
-            margin-bottom: 10px;
-        }
+.potential{
+    font-size:20px;
+    font-weight:bold;
+}
 
-        /* Progress Bar */
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#999;
+    font-size:13px;
+}
 
-        .progress-container {
-            width: 100%;
-            height: 20px;
-            background: #ddd;
-            border-radius: 20px;
-            overflow: hidden;
-            margin: 10px 0 20px 0;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: {{ probability }}%;
-            background: linear-gradient(90deg, #667eea, #764ba2);
-            border-radius: 20px;
-            transition: width 1s ease-in-out;
-        }
-
-        /* Potential */
-
-        .potential {
-            font-size: 20px;
-            font-weight: bold;
-            color: #333;
-            margin-top: 10px;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 25px;
-            color: #999;
-            font-size: 13px;
-        }
-
-    </style>
+</style>
 
 </head>
 
-
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <div class="header">
+<div class="header">
+<h1>🤖 MRM AI Lead Prediction</h1>
+<p>Predict the probability of a lead conversion using AI</p>
+</div>
 
-            <h1>🤖 MRM AI Lead Prediction</h1>
+<form action="/predict" method="POST">
 
-            <p>
-                Predict the probability of a lead conversion using AI
-            </p>
+<div class="form-group">
+<label>Total Visits</label>
+<input
+type="number"
+name="visits"
+min="0"
+step="1"
+placeholder="Enter total visits"
+value="{{ visits }}"
+required>
+</div>
 
-        </div>
+<div class="form-group">
+<label>Total Time Spent on Website</label>
+<input
+type="number"
+name="time"
+min="0"
+step="0.1"
+placeholder="Enter time spent"
+value="{{ time }}"
+required>
+</div>
 
+<div class="form-group">
+<label>Page Views Per Visit</label>
+<input
+type="number"
+name="pages"
+min="0"
+step="0.1"
+placeholder="Enter page views"
+value="{{ pages }}"
+required>
+</div>
 
-        <form action="/predict" method="POST">
+<button type="submit" class="predict-btn">
+🚀 Predict Lead
+</button>
 
-            <div class="form-group">
+</form>
 
-                <label for="visits">
-                    Total Visits
-                </label>
+{% if prediction_text %}
 
-                <input
-                    type="number"
-                    id="visits"
-                    name="visits"
-                    min="0"
-                    step="1"
-                    placeholder="Enter total visits"
-                    required
-                >
+<div class="result">
 
-            </div>
+<h2>{{ prediction_text }}</h2>
 
+<div class="probability-text">
+Conversion Probability: {{ probability }}%
+</div>
 
-            <div class="form-group">
+<div class="progress-container">
+<div class="progress-bar" style="width:{{ probability }}%;"></div>
+</div>
 
-                <label for="time">
-                    Total Time Spent on Website
-                </label>
+<div class="potential">
+{{ potential }}
+</div>
 
-                <input
-                    type="number"
-                    id="time"
-                    name="time"
-                    min="0"
-                    step="0.1"
-                    placeholder="Enter time spent"
-                    required
-                >
+</div>
 
-            </div>
+{% endif %}
 
+<div class="footer">
+Developed by Shivendra | Powered by Flask & Scikit-learn
+</div>
 
-            <div class="form-group">
+</div>
 
-                <label for="pages">
-                    Page Views Per Visit
-                </label>
-
-                <input
-                    type="number"
-                    id="pages"
-                    name="pages"
-                    min="0"
-                    step="0.1"
-                    placeholder="Enter page views"
-                    required
-                >
-
-            </div>
-
-
-            <button type="submit" class="predict-btn">
-                🚀 Predict Lead
-            </button>
-
-        </form>
-
-
-        {% if prediction_text %}
-
-        <div class="result">
-
-            <h2>
-                {{ prediction_text }}
-            </h2>
-
-
-            <div class="probability-text">
-
-                Conversion Probability:
-                {{ probability }}%
-
-            </div>
-
-
-            <div class="progress-container">
-
-                <div
-                    class="progress-bar"
-                    style="width: {{ probability }}%;">
-                </div>
-
-            </div>
-
-
-            <div class="potential">
-
-                {{ potential }}
-
-            </div>
-
-        </div>
-
-        {% endif %}
-
-
-        <div class="footer">
-
-            MRM AI Lead Prediction System
-
-        </div>
-
-    </div>
+<script>
+document.querySelector("form").addEventListener("submit",function(){
+let btn=document.querySelector(".predict-btn");
+btn.innerHTML="⏳ Predicting...";
+btn.disabled=true;
+});
+</script>
 
 </body>
-
 </html>
