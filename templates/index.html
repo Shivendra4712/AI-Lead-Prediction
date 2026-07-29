@@ -8,6 +8,25 @@
 
 <style>
 
+.reset-btn{
+    width:100%;
+    margin-top:12px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#555;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.reset-btn:hover{
+    background:#333;
+}    
+
+
 *{
     box-sizing:border-box;
     margin:0;
@@ -42,6 +61,7 @@ body{
     color:#222;
     font-size:30px;
     margin-bottom:10px;
+    animation:fade 1s;
 }
 
 .header p{
@@ -75,6 +95,10 @@ input[type="number"]:focus{
     box-shadow:0 0 8px rgba(102,126,234,.3);
 }
 
+input[type="number"]:hover{
+    border-color:#667eea;
+}
+
 .predict-btn{
     width:100%;
     padding:14px;
@@ -89,16 +113,24 @@ input[type="number"]:focus{
 }
 
 .predict-btn:hover{
-    transform:translateY(-2px);
-    box-shadow:0 8px 20px rgba(102,126,234,.4);
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 10px 25px rgba(102,126,234,.4);
 }
 
 .result{
-    margin-top:30px;
+    margin-top:25px;
     padding:25px;
     border-radius:15px;
-    background:#f5f7ff;
     text-align:center;
+    box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.success{
+    background:#f2fff5;
+}
+
+.danger{
+    background:#fff5f5;
 }
 
 .result h2{
@@ -124,8 +156,8 @@ input[type="number"]:focus{
 
 .progress-bar{
     height:100%;
-    background:linear-gradient(90deg,#667eea,#764ba2);
     border-radius:20px;
+    transition:width 1s ease-in-out;
 }
 
 .potential{
@@ -138,6 +170,23 @@ input[type="number"]:focus{
     margin-top:25px;
     color:#999;
     font-size:13px;
+    line-height:1.8;
+}
+
+.container{
+    animation: fade .6s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
 }
 
 </style>
@@ -149,7 +198,9 @@ input[type="number"]:focus{
 <div class="container">
 
 <div class="header">
-<h1>🤖 MRM AI Lead Prediction</h1>
+<img src="{{ url_for('static', filename='logo.png') }}" width="70" alt="MRM Logo">
+
+<h1>MRM AI Lead Prediction</h1>
 <p>Predict the probability of a lead conversion using AI</p>
 </div>
 
@@ -197,9 +248,15 @@ required>
 
 </form>
 
-{% if prediction_text %}
+<a href="/">
+    <button type="button" class="reset-btn">
+        🔄 Reset
+    </button>
+</a>
 
-<div class="result">
+{% if prediction_text is defined %}
+
+<div class="result {% if prediction_text and 'Will Convert' in prediction_text %}success{% elif prediction_text %}danger{% endif %}">
 
 <h2>{{ prediction_text }}</h2>
 
@@ -208,7 +265,20 @@ Conversion Probability: {{ probability }}%
 </div>
 
 <div class="progress-container">
-<div class="progress-bar" style="width:{{ probability }}%;"></div>
+<div
+class="progress-bar"
+style="
+width:{{ probability }}%;
+background:
+{% if probability >= 70 %}
+linear-gradient(90deg,#28a745,#43d854);
+{% elif probability >= 40 %}
+linear-gradient(90deg,#ffc107,#ff9800);
+{% else %}
+linear-gradient(90deg,#dc3545,#ff4d4d);
+{% endif %}
+">
+</div>
 </div>
 
 <div class="potential">
@@ -220,7 +290,11 @@ Conversion Probability: {{ probability }}%
 {% endif %}
 
 <div class="footer">
-Developed by Shivendra | Powered by Flask & Scikit-learn
+Developed by <b>Shivendra Pratap Singh</b>
+<br><br>
+🚀 AI Lead Prediction System
+<br><br>
+Built with Flask • Python • Scikit-learn
 </div>
 
 </div>

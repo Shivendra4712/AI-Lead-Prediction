@@ -4,21 +4,13 @@ import joblib
 
 app = Flask(__name__)
 
-# Load trained model
+# Load your trained model
 model = joblib.load("models/lead_model.pkl")
 
 
 @app.route("/")
 def home():
-    return render_template(
-        "index.html",
-        visits="",
-        time="",
-        pages="",
-        prediction_text=None,
-        probability=None,
-        potential=None
-    )
+    return render_template("index.html")
 
 
 @app.route("/predict", methods=["POST"])
@@ -55,24 +47,19 @@ def predict():
             potential = "🔴 Low Potential Lead"
 
         return render_template(
-            "index.html",
-            prediction_text=result,
-            probability=probability_percent,
-            potential=potential,
-            visits=visits,
-            time=time_spent,
-            pages=page_views
-        )
+    "index.html",
+    prediction_text=result,
+    probability=probability_percent,
+    potential=potential,
+    visits=visits,
+    time=time_spent,
+    pages=page_views
+   )
 
     except Exception as e:
         return render_template(
             "index.html",
-            prediction_text=f"Error: {e}",
-            visits=request.form.get("visits", ""),
-            time=request.form.get("time", ""),
-            pages=request.form.get("pages", ""),
-            probability=0,
-            potential=""
+            prediction_text=f"Error: {e}"
         )
 
 
