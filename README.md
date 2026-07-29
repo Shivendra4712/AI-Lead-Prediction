@@ -1,21 +1,59 @@
-Project Name
+# 🤖 AI Lead Prediction System
 
-Overview
+A Machine Learning web application that predicts whether a customer lead is likely to convert based on website engagement metrics.
 
-Features
+## 🚀 Live Demo
 
-Dataset
+https://ai-lead-prediction.onrender.com/
 
-Algorithm
+---
 
-Accuracy
+## ✨ Features
 
-Tech Stack
+- Predict Lead Conversion
+- Conversion Probability Score
+- High / Medium / Low Lead Classification
+- Responsive User Interface
+- Built using Machine Learning
 
-Installation
+---
 
-Screenshots
+## 🛠️ Tech Stack
 
-Live Demo
+- Python
+- Flask
+- Scikit-learn
+- Pandas
+- HTML5
+- CSS3
 
-Future Scope
+---
+
+## 📂 Project Structure
+
+MRM_AI_Lead_Prediction/
+
+├── app.py
+
+├── requirements.txt
+
+├── models/
+
+├── templates/
+
+├── static/
+
+└── README.md
+
+---
+
+## ▶️ Run Locally
+
+```bash
+git clone https://github.com/Shivendra4712/AI-Lead-Prediction.git
+
+cd AI-Lead-Prediction
+
+pip install -r requirements.txt
+
+python app.py
